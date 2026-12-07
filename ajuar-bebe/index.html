@@ -244,11 +244,10 @@
       src += "&" + encodeURIComponent(key) + "=" + encodeURIComponent(value);
     });
     frame.setAttribute("data-tally-src", src);
-    if (src.indexOf("kbyWAr") !== -1) {
-      frame.hidden = true;
-      document.getElementById("fallback").hidden = false;
-      document.getElementById("fallback").textContent = "El formulario se conecta cuando exista el de Tally (falta su id).";
-    }
+    // Si el script de Tally no carga (bloqueador, red lenta), se muestra el link directo al formulario.
+    setTimeout(function () {
+      if (!frame.getAttribute("src")) document.getElementById("fallback").hidden = false;
+    }, 4000);
   })();
 </script>
 <script async src="https://tally.so/widgets/embed.js"></script>
