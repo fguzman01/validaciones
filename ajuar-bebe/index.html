@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajuarito · El ajuar de tu bebé, sin comprar de más</title>
+<meta name="description" content="Una lista que te dice qué comprar para tu bebé, cuánto y de qué talla, y un link para que tu familia elija qué regalarte sin repetir. Únete a la lista de espera.">
+<meta property="og:title" content="Ajuarito · El ajuar de tu bebé, sin comprar de más">
+<meta property="og:description" content="Qué comprar, cuánto y de qué talla, y una lista de regalos que tu familia no puede repetir.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Píxel de Meta: se agrega aquí cuando exista la cuenta de anuncios (ver README). -->
+<style>
+  :root {
+    --bg: #fffaf6;
+    --surface: #ffffff;
+    --soft: #fdeee4;
+    --sage: #e7f1ea;
+    --ink: #2d2a32;
+    --muted: #6b6573;
+    --accent: #e8795a;
+    --accent-ink: #ffffff;
+    --accent-dark: #c95f42;
+    --ok: #4f9a6c;
+    --line: #efe4dc;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(80, 50, 30, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  a { color: var(--accent-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -0.3px; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--accent); }
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; text-decoration: none; padding: 14px 22px; border-radius: 999px;
+    border: 0; font-size: 17px; cursor: pointer; transition: background .15s, transform .15s;
+  }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn.small { padding: 10px 16px; font-size: 15px; }
+
+  .hero { display: grid; gap: 32px; padding: 24px 0 56px; align-items: center; }
+  .hero h1 { font-size: clamp(32px, 7vw, 52px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.8px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 24px; max-width: 34ch; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  /* Teléfono con la lista de ejemplo */
+  .phone {
+    width: min(320px, 100%); margin: 0 auto; background: var(--surface);
+    border-radius: 34px; padding: 18px 16px 22px; box-shadow: var(--shadow);
+    border: 8px solid #2d2a32;
+  }
+  .phone .bar { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .phone h3 { margin: 4px 0 2px; font-size: 18px; }
+  .phone .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .progress { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress i { display: block; height: 100%; width: 62%; background: var(--ok); }
+  .item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 4px;
+    border-bottom: 1px solid var(--line); font-size: 15px;
+  }
+  .item:last-child { border-bottom: 0; }
+  .check {
+    width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line);
+    flex: none; display: grid; place-items: center; font-size: 13px; color: #fff;
+  }
+  .item.done .check { background: var(--ok); border-color: var(--ok); }
+  .item.done .name { color: var(--muted); text-decoration: line-through; }
+  .item .qty { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .tag { font-size: 12px; background: var(--sage); color: #2f6b47; padding: 2px 8px; border-radius: 99px; margin-left: auto; white-space: nowrap; }
+
+  section { padding: 56px 0; }
+  section.alt { background: var(--soft); }
+  h2 { font-size: clamp(26px, 5vw, 36px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.5px; }
+  .kicker { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+  .cards { display: grid; gap: 16px; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .card .emoji { font-size: 30px; }
+  .card h3 { margin: 8px 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); }
+
+  .steps { display: grid; gap: 16px; counter-reset: paso; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step::before {
+    counter-increment: paso; content: counter(paso);
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center;
+  }
+  .step h3 { margin: 4px 0 4px; font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .features { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .features li { background: var(--surface); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .features li b { display: block; }
+  .features li span { color: var(--muted); font-size: 15px; }
+
+  .signup { background: var(--surface); border-radius: var(--radius); padding: 24px 18px; box-shadow: var(--shadow); max-width: 640px; margin: 0 auto; }
+  .signup h2 { text-align: center; }
+  .signup .kicker { text-align: center; margin: 0 auto 20px; }
+  .price {
+    text-align: center; background: var(--sage); border-radius: 14px; padding: 12px; margin-bottom: 18px; font-size: 16px;
+  }
+  .price b { font-size: 20px; }
+  .fallback { text-align: center; padding: 20px 0; }
+
+  details { background: var(--surface); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (min-width: 820px) {
+    .hero { grid-template-columns: 1.1fr 0.9fr; padding: 40px 0 72px; }
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .signup { padding: 36px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Ajua<span>rito</span></a>
+    <a class="btn small" href="#lista">Quiero probarla</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>El ajuar de tu bebé, <em>sin comprar de más</em> ni regalos repetidos.</h1>
+      <p class="lead">Una lista que te dice qué comprar, cuánto y de qué talla. Y un link para que tu familia elija qué regalarte sin repetir.</p>
+      <a class="btn" href="#lista">Únete a la lista de espera</a>
+      <p class="note">Gratis inscribirse. Te avisamos primero cuando esté lista.</p>
+    </div>
+
+    <div class="phone" aria-label="Ejemplo de lista de ajuar en la app">
+      <div class="bar"><span>9:41</span><span>Ajuarito</span></div>
+      <h3>Ropita · 0 a 3 meses</h3>
+      <div class="sub">Bebé para marzo · 18 de 29 listos</div>
+      <div class="progress"><i></i></div>
+      <div class="item done"><span class="check">✓</span><span class="name">Bodys manga larga</span><span class="qty">6 de 6</span></div>
+      <div class="item done"><span class="check">✓</span><span class="name">Pijamas con pie</span><span class="qty">4 de 4</span></div>
+      <div class="item"><span class="check"></span><span class="name">Gorritos de algodón</span><span class="qty">1 de 2</span></div>
+      <div class="item"><span class="check"></span><span class="name">Mantita de apego</span><span class="tag">Reservado · tía Caro</span></div>
+      <div class="item"><span class="check"></span><span class="name">Calcetines</span><span class="qty">2 de 6</span></div>
+      <div class="item"><span class="check"></span><span class="name">Tina de baño</span><span class="tag">Reservado · abuela</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Preparar la llegada no debería dar tanto estrés</h2>
+    <p class="kicker">Lo que nos cuentan casi todas las mamás y papás primerizos:</p>
+    <div class="cards">
+      <div class="card"><div class="emoji">🤯</div><h3>No sabes qué comprar</h3><p>Cada lista de internet dice algo distinto y nadie te dice cuántas de cada cosa.</p></div>
+      <div class="card"><div class="emoji">👶</div><h3>Tallas que no alcanza a usar</h3><p>Compras mucho de recién nacido y a las tres semanas ya no le queda.</p></div>
+      <div class="card"><div class="emoji">🎁</div><h3>Tres tinas iguales</h3><p>En el baby shower te regalan lo mismo dos veces y falta lo que de verdad necesitabas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Así funciona</h2>
+    <p class="kicker">Tres pasos y te olvidas de las listas en papel.</p>
+    <div class="steps">
+      <div class="step"><div><h3>Crea tu lista</h3><p>Nos dices para cuándo esperas a tu bebé y te armamos una lista sugerida, con cantidades y tallas según la estación.</p></div></div>
+      <div class="step"><div><h3>Compártela por WhatsApp</h3><p>Mandas un link a tu familia y amigos. No necesitan descargar nada.</p></div></div>
+      <div class="step"><div><h3>Ellos reservan, tú ves qué falta</h3><p>Cada uno marca lo que va a regalar y nadie repite. Tú ves en un vistazo qué te falta comprar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Todo lo que necesitas, en un solo lugar</h2>
+    <p class="kicker">Lo que va a traer la primera versión:</p>
+    <ul class="features">
+      <li>✅<div><b>Lista por categoría y talla</b><span>Ropa, baño, sueño, paseo, alimentación e higiene, de recién nacido a 12 meses.</span></div></li>
+      <li>🔢<div><b>Cantidades sugeridas</b><span>Cuántos bodys, pañales o mantas necesitas de verdad, para no comprar de más.</span></div></li>
+      <li>🎁<div><b>Lista de regalos sin repetidos</b><span>Tu familia reserva desde el link; tú sabes quién regala qué.</span></div></li>
+      <li>🧳<div><b>Maleta para la clínica</b><span>Lo que tienes que llevar el día del parto, para ti y para tu bebé.</span></div></li>
+      <li>💸<div><b>Presupuesto</b><span>Cuánto llevas gastado y cuánto te falta, sin planillas.</span></div></li>
+      <li>📱<div><b>En tu celular</b><span>Para iPhone y Android, y la lista se comparte en pareja.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="lista">
+  <div class="wrap">
+    <div class="signup">
+      <h2>Pruébala antes que nadie</h2>
+      <p class="kicker">Estamos construyendo Ajuarito. Déjanos tu correo y te avisamos apenas esté lista.</p>
+      <div class="price">Precio de lanzamiento para quienes se inscriban ahora: <b>menos de US$ 15 al año</b></div>
+      <iframe id="tally" data-tally-src="https://tally.so/embed/TALLY_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Lista de espera de Ajuarito"></iframe>
+      <p class="fallback" id="fallback" hidden>¿No ves el formulario? <a id="fallback-link" href="https://tally.so/r/TALLY_FORM_ID">Ábrelo aquí</a>.</p>
+      <p class="note" style="text-align:center">Usamos tu correo sólo para avisarte del lanzamiento. Nunca lo compartimos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap" style="max-width:760px">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Cuándo va a estar lista?</summary><p>Estamos armando la primera versión. Quienes estén en la lista de espera la prueban antes que nadie.</p></details>
+    <details><summary>¿Sirve en mi país?</summary><p>Sí. Está pensada para toda Latinoamérica y España, con nombres y tallas como se usan aquí.</p></details>
+    <details><summary>¿Mi familia tiene que descargar algo?</summary><p>No. Abren el link desde WhatsApp o el correo y reservan desde el navegador.</p></details>
+    <details><summary>¿Cuánto va a costar?</summary><p>Vas a poder armar tu lista gratis. Las funciones completas van a costar menos de US$ 15 al año, con precio especial para quienes se inscriban ahora.</p></details>
+    <details><summary>¿Qué hacen con mi correo?</summary><p>Sólo lo usamos para avisarte del lanzamiento y de tu precio especial. Puedes darte de baja cuando quieras.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Ajuarito es un proyecto en desarrollo. Hecho con cariño para mamás y papás primerizos.</div>
+</footer>
+
+<script>
+  // Pasa los parámetros de la URL (utm_source, utm_campaign…) al formulario de Tally como campos ocultos,
+  // para saber de qué anuncio o grupo llegó cada inscripción.
+  (function () {
+    var frame = document.getElementById("tally");
+    var src = frame.getAttribute("data-tally-src");
+    var params = new URLSearchParams(window.location.search);
+    params.forEach(function (value, key) {
+      src += "&" + encodeURIComponent(key) + "=" + encodeURIComponent(value);
+    });
+    frame.setAttribute("data-tally-src", src);
+    if (src.indexOf("TALLY_FORM_ID") !== -1) {
+      frame.hidden = true;
+      document.getElementById("fallback").hidden = false;
+      document.getElementById("fallback").textContent = "El formulario se conecta cuando exista el de Tally (falta su id).";
+    }
+  })();
+</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
+</body>
+</html>
