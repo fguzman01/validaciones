@@ -14,6 +14,22 @@ Enxovaly, Brasil, ~US$ 8k al mes verificados). «Ajuarito» es un nombre proviso
   a la pregunta de precio. Si no pasa, ❌ y no se construye.
 - **Fechas:** se fijan el día que se encienden los anuncios.
 
+### Prueba de humo (decidida el 2026-12-07, antes de ver resultados)
+
+Felipe decidió empezar con 2 días en vez de 7, para gastar poco antes de comprometer el resto.
+
+- **Campaña:** «Ajuarito validación», tráfico, optimizada a visitas a la página de destino. Un solo
+  anuncio (versión A de `anuncios/textos.md`, link con `utm_content=a`), sin mejoras ni imágenes de IA.
+- **Público:** México y Chile, mujeres de 22 a 38, intereses Fiestas premamá y Graco, con «Sugerir un
+  público» de Meta activado.
+- **Presupuesto:** CLP 9.000 diarios, del 2026-12-07 al 2026-12-09: tope CLP 18.000 (~US$ 19).
+- **Qué se mide:** inscritos en Tally con `utm_content=a` ÷ monto gastado que muestra Meta.
+- **Regla al terminar los 2 días:**
+  - menos de US$ 1 por inscrito → se completan los 7 días y se aplica el umbral de arriba;
+  - más de US$ 3 por inscrito → se para y se revisa la landing o el anuncio antes de gastar más;
+  - entre US$ 1 y 3 → se conversa con los números (una opción es probar otra imagen).
+- **Lo que esta prueba no decide:** con 2 días no se llega a 100 correos, así que no es el veredicto ✅/❌.
+
 ## Formulario de Tally (lo crea Felipe)
 
 Formulario «Ajuarito · lista de espera», con estas preguntas:
