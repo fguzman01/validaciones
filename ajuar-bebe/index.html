@@ -211,7 +211,7 @@
       <h2>Pruébala antes que nadie</h2>
       <p class="kicker">Estamos construyendo Ajuarito. Déjanos tu correo y te avisamos apenas esté lista.</p>
       <div class="price">Precio de lanzamiento para quienes se inscriban ahora: <b>menos de US$ 15 al año</b></div>
-      <iframe id="tally" data-tally-src="https://tally.so/embed/kbyWAr?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Lista de espera de Ajuarito"></iframe>
+      <iframe id="tally" data-tally-src="https://tally.so/embed/kbyWAr?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="640" frameborder="0" marginheight="0" marginwidth="0" title="Lista de espera de Ajuarito"></iframe>
       <p class="fallback" id="fallback" hidden>¿No ves el formulario? <a id="fallback-link" href="https://tally.so/r/kbyWAr">Ábrelo aquí</a>.</p>
       <p class="note" style="text-align:center">Usamos tu correo sólo para avisarte del lanzamiento. Nunca lo compartimos.</p>
     </div>
@@ -244,12 +244,16 @@
       src += "&" + encodeURIComponent(key) + "=" + encodeURIComponent(value);
     });
     frame.setAttribute("data-tally-src", src);
-    // Si el script de Tally no carga (bloqueador, red lenta), se muestra el link directo al formulario.
-    setTimeout(function () {
-      if (!frame.getAttribute("src")) document.getElementById("fallback").hidden = false;
-    }, 4000);
+    // El formulario se carga directo; el script de Tally sólo ajusta la altura si llega a cargar.
+    frame.src = src;
+    var s = document.createElement("script");
+    s.src = "https://tally.so/widgets/embed.js";
+    s.async = true;
+    s.onload = function () { if (window.Tally) window.Tally.loadEmbeds(); };
+    document.body.appendChild(s);
+    // Por si algo bloquea el formulario (un bloqueador de anuncios), queda visible el link directo.
+    document.getElementById("fallback").hidden = false;
   })();
 </script>
-<script async src="https://tally.so/widgets/embed.js"></script>
 </body>
 </html>
