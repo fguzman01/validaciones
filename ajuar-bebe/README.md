@@ -27,6 +27,12 @@ Formulario «Ajuarito · lista de espera», con estas preguntas:
 Al publicarlo, su link es `https://tally.so/r/<ID>`: con ese `<ID>` se reemplaza `TALLY_FORM_ID` en
 `index.html`.
 
+## Publicación
+
+En Railway, como servicio propio con la carpeta `ajuar-bebe/` como raíz (`Dockerfile` con nginx), en
+`https://ajuarito.up.railway.app`. Antes se publicaba con GitHub Pages; se cambió para que el link no
+muestre el usuario de GitHub ni el nombre del repo.
+
 ## Píxel de Meta
 
 Se agrega en el `<head>` de `index.html` sólo si se encienden los anuncios.
