@@ -211,8 +211,8 @@
       <h2>Pruébala antes que nadie</h2>
       <p class="kicker">Estamos construyendo Ajuarito. Déjanos tu correo y te avisamos apenas esté lista.</p>
       <div class="price">Precio de lanzamiento para quienes se inscriban ahora: <b>menos de US$ 15 al año</b></div>
-      <iframe id="tally" data-tally-src="https://tally.so/embed/TALLY_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Lista de espera de Ajuarito"></iframe>
-      <p class="fallback" id="fallback" hidden>¿No ves el formulario? <a id="fallback-link" href="https://tally.so/r/TALLY_FORM_ID">Ábrelo aquí</a>.</p>
+      <iframe id="tally" data-tally-src="https://tally.so/embed/kbyWAr?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Lista de espera de Ajuarito"></iframe>
+      <p class="fallback" id="fallback" hidden>¿No ves el formulario? <a id="fallback-link" href="https://tally.so/r/kbyWAr">Ábrelo aquí</a>.</p>
       <p class="note" style="text-align:center">Usamos tu correo sólo para avisarte del lanzamiento. Nunca lo compartimos.</p>
     </div>
   </div>
@@ -244,7 +244,7 @@
       src += "&" + encodeURIComponent(key) + "=" + encodeURIComponent(value);
     });
     frame.setAttribute("data-tally-src", src);
-    if (src.indexOf("TALLY_FORM_ID") !== -1) {
+    if (src.indexOf("kbyWAr") !== -1) {
       frame.hidden = true;
       document.getElementById("fallback").hidden = false;
       document.getElementById("fallback").textContent = "El formulario se conecta cuando exista el de Tally (falta su id).";
