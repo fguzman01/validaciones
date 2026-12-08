@@ -55,4 +55,15 @@ Se agrega en el `<head>` de `index.html` sólo si se encienden los anuncios.
 
 ## Resultado
 
-(Se completa al terminar: inscritos, costo por inscrito, respuestas a la pregunta de precio, decisión.)
+**Prueba de humo, pausada el 2026-12-08 antes de terminar los 2 días** (decisión de Felipe):
+
+- **Gasto:** ~CLP 2.862 (~US$ 3) al momento de la última lectura; el monto final exacto está en Meta.
+- **Meta:** 129 visitas a la página de destino, a CLP 22 cada una (~US$ 0,02).
+- **Tally (24 h):** 46 visitas al formulario desde Meta, duración media de la visita 2 s, **0 inscritos**
+  (la única respuesta es la de prueba de Felipe). La mayoría desde Instagram en Android, casi todo Chile.
+- **Chequeo técnico:** Felipe abrió la landing dentro del navegador de Instagram: carga y el formulario
+  envía bien. No es un error.
+- **Lectura:** con el umbral de 1 de cada 43 visitantes (US$ 1 por inscrito), ver 0 de 129 tiene una
+  probabilidad de ~5 %. Las visitas fueron baratas pero de paso: entran y salen en segundos.
+- **Decisión:** pendiente. Opciones: ❌ y cerrar la idea, o un último intento con un formulario de Meta
+  dentro de Instagram (sin landing) con el mismo presupuesto chico.
