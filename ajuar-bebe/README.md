@@ -65,5 +65,4 @@ Se agrega en el `<head>` de `index.html` sólo si se encienden los anuncios.
   envía bien. No es un error.
 - **Lectura:** con el umbral de 1 de cada 43 visitantes (US$ 1 por inscrito), ver 0 de 129 tiene una
   probabilidad de ~5 %. Las visitas fueron baratas pero de paso: entran y salen en segundos.
-- **Decisión:** pendiente. Opciones: ❌ y cerrar la idea, o un último intento con un formulario de Meta
-  dentro de Instagram (sin landing) con el mismo presupuesto chico.
+- **Decisión: ❌ descartada** (Felipe, 2026-12-08). No se hizo el último intento con formulario de Meta.
